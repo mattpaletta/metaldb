@@ -7,9 +7,8 @@ apple_metal_library(
     srcs = glob(["*.metal"]), 
     out = "MetalDbEngine.metal", 
     hdrs = glob(["*.h"]),
-    # The default language of Xcode 27's Metal compiler rejects address-space-qualified fields like TempRow::_data, and its
-    # generic pointers match none of WriteBytesStartingAt's device/thread overloads.
-    copts = ["-std=metal3.2"],
+    # Metal 4.1 (Xcode 27) has generic pointers: the shared C++/Metal headers name thread-local memory with plain pointers.
+    copts = ["-std=metal4.1"],
     # The Metal compiler is Xcode's: elsewhere this target is skipped, not failed.
     target_compatible_with = apple_host_only(),
     visibility = ["//visibility:public"]

@@ -72,7 +72,7 @@ namespace metaldb {
          * @param row The input row upon which to do the projection.
          * @param constants The struct of constants to use as temporary storage.
          */
-        TempRow GetRow(TempRow METAL_THREAD& row, DbConstants METAL_THREAD& constants) CPP_NOEXCEPT {
+        TempRow GetRow(TempRow& row, DbConstants& constants) CPP_NOEXCEPT {
             // Do the projection
             TempRow::TempRowBuilder builder;
             auto numCols = this->NumColumns();

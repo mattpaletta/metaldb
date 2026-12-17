@@ -63,7 +63,7 @@ namespace metaldb {
             return &this->_instructions[index];
         }
 
-        TempRow GetRow(TempRow METAL_THREAD& row, DbConstants METAL_THREAD& constants) const CPP_NOEXCEPT {
+        TempRow GetRow(TempRow& row, DbConstants& constants) const CPP_NOEXCEPT {
             if (this->ShouldIncludeRow(row, constants)) {
                 return row;
             } else {
@@ -114,7 +114,7 @@ namespace metaldb {
             return StringSection((char METAL_DEVICE*)&this->_instructions[startStringIndex], length);
         }
 
-        bool ShouldIncludeRow(TempRow METAL_THREAD& row, DbConstants METAL_THREAD& constants) const CPP_NOEXCEPT {
+        bool ShouldIncludeRow(TempRow& row, DbConstants& constants) const CPP_NOEXCEPT {
             Stack<MAX_VM_STACK_SIZE> stack;
 
             // TODO: Add support and operations for null.
