@@ -268,21 +268,21 @@ namespace metaldb {
         /**
          * Returns a mutable pointer into the data section at a given offset.
          */
-        METAL_THREAD value_type* Data(SizeType index = 0) {
+        value_type* Data(SizeType index = 0) {
             return &this->_data[this->LengthOfHeader() + index];
         }
 
         /**
          * Returns a const pointer into the data section at a given offset.
          */
-        const METAL_THREAD value_type* Data(SizeType index = 0) const {
+        const value_type* Data(SizeType index = 0) const {
             return &this->_data[this->LengthOfHeader() + index];
         }
 
         /**
          * Returns a pointer one byte past the data section.
          */
-        METAL_THREAD value_type* End() {
+        value_type* End() {
             return this->Data(this->_size);
         }
 
@@ -296,7 +296,7 @@ namespace metaldb {
         /**
          * Appends a string to the data section.
          */
-        void Append(METAL_THREAD char* str, SizeType len) {
+        void Append(char* str, SizeType len) {
             metal::strings::strncpy(this->End(), str, len);
             this->_size += len;
         }
@@ -315,22 +315,12 @@ namespace metaldb {
             this->AppendImpl(val);
         }
 
-#ifdef __METAL__
-        /**
-         * Appends a string to the data section.
-         */
-        void Append(METAL_DEVICE char* str, ColumnSizeType len) {
-            metal::strings::strncpy(this->End(), str, len);
-            this->_size += len;
-        }
-#endif
-
     private:
-        mutable METAL_THREAD value_type _data[MAX_OUTPUT_ROW_LENGTH];
+        mutable value_type _data[MAX_OUTPUT_ROW_LENGTH];
         SizeType _size = 0;
 
         template <typename T> void AppendImpl(T val) {
-            this->Append((char METAL_THREAD*)&val, sizeof(T));
+            this->Append((char*)&val, sizeof(T));
         }
     };
 }

@@ -28,7 +28,7 @@ namespace metaldb {
      *
      * In metal, this will wait for all threads within the threadgroup before continuing onto the next instruction.
      */
-    static void RunInstructions(InstSerializedValuePtr instructions, size_t numInstructions, DbConstants METAL_THREAD& constants) CPP_NOEXCEPT {
+    static void RunInstructions(InstSerializedValuePtr instructions, size_t numInstructions, DbConstants& constants) CPP_NOEXCEPT {
         // Combines decoding instructions and running them.
 
         TempRow row;

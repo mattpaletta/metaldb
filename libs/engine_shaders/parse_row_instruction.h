@@ -105,7 +105,7 @@ namespace metaldb {
          *
          * @note This class utilizes internal caching for significantly better performance on incrementing column numbers.
          */
-        StringSection ReadCSVColumn(RawTable METAL_THREAD& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
+        StringSection ReadCSVColumn(RawTable& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
             return this->ReadCSVColumnImpl(rawTable, row, column);
         }
 
@@ -117,7 +117,7 @@ namespace metaldb {
          *
          * @note This class utilizes internal caching for significantly better performance on incrementing column numbers.
          */
-        ColumnSizeType ReadCSVColumnLength(RawTable METAL_THREAD& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
+        ColumnSizeType ReadCSVColumnLength(RawTable& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
             // Do it this way for now to keep the code the same.
             return this->ReadCSVColumn(rawTable, row, column).Size();
         }
@@ -127,7 +127,7 @@ namespace metaldb {
          *
          * @param constants The struct of constants to use as temporary storage.
          */
-        TempRow GetRow(DbConstants METAL_THREAD& constants) CPP_NOEXCEPT {
+        TempRow GetRow(DbConstants& constants) CPP_NOEXCEPT {
             TempRow::TempRowBuilder builder;
             auto numCols = this->NumColumns();
             {
@@ -209,7 +209,7 @@ namespace metaldb {
          *
          * @note This method does not utilize any caching and should not be called directly.
          */
-        void AdvanceColumn(METAL_DEVICE char** startOfColumn, RawTable METAL_THREAD& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
+        void AdvanceColumn(METAL_DEVICE char** startOfColumn, RawTable& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
             // Advances startOfColumn ahead by 1 column.
             if (column == 0) {
                 // Fetch it raw.
@@ -242,7 +242,7 @@ namespace metaldb {
          *
          * When we move to a new row, we reset both cache.
          */
-        METAL_DEVICE char* GetStartOfColumn(RawTable METAL_THREAD& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
+        METAL_DEVICE char* GetStartOfColumn(RawTable& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
             METAL_DEVICE char* startOfColumn = nullptr;
 
             if (row != this->__lastCachedRow) {
@@ -315,7 +315,7 @@ namespace metaldb {
          *
          * If the column could not be read, an empty string is returned.  If the column contains quotes, they will be stripped off.
          */
-        StringSection ReadCSVColumnImpl(RawTable METAL_THREAD& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
+        StringSection ReadCSVColumnImpl(RawTable& rawTable, RowNumType row, NumColumnsType column) const CPP_NOEXCEPT {
             METAL_DEVICE char* startOfColumn = this->GetStartOfColumn(rawTable, row, column);
 
             if (!startOfColumn) {

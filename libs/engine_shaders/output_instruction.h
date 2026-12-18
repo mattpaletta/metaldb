@@ -40,7 +40,7 @@ namespace metaldb {
             return &this->_instructions[offset];
         }
 
-        void WriteRow(TempRow METAL_THREAD& row, DbConstants METAL_THREAD& constants) const CPP_NOEXCEPT {
+        void WriteRow(TempRow& row, DbConstants& constants) const CPP_NOEXCEPT {
             // Write row into output.
 
             const auto index = constants.thread_position_in_threadgroup;
