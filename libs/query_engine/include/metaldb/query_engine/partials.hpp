@@ -8,7 +8,10 @@
 #include <string>
 
 namespace metaldb::QueryEngine {
-    enum Execution { GPU, CPU };
+    enum Execution {
+        GPU,
+        CPU
+    };
 
     class StagePartial {
     public:
@@ -31,12 +34,14 @@ namespace metaldb::QueryEngine {
         std::size_t id() const noexcept {
             return this->_id;
         }
+
         Execution execution = GPU;
 
     private:
         struct Counter final {
             std::atomic<std::uint64_t> i = 0;
         };
+
         std::size_t _id;
     };
 
@@ -49,6 +54,7 @@ namespace metaldb::QueryEngine {
 
     struct ProjectionPartial : public StagePartial {
         using ColumnIndexType = uint8_t;
+
         ProjectionPartial(std::vector<ColumnIndexType> columnIndexes_) : columnIndexes(std::move(columnIndexes_)) {}
 
         std::vector<ColumnIndexType> columnIndexes;

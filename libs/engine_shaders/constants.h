@@ -34,7 +34,6 @@
 using InstructionPtr = uint64_t;
 
 namespace metaldb {
-
     using InstSerializedValue = int8_t;
     using InstSerializedValuePtr = METAL_DEVICE InstSerializedValue*;
     using OutputSerializedValue = int8_t;
@@ -55,7 +54,8 @@ namespace metaldb {
      *
      * The caller should ensure that the bytes to read are in fact of type `Val` and the pointer is not null.
      */
-    template <typename Val, typename T> static Val ReadBytesStartingAt(T* ptr) CPP_NOEXCEPT {
+    template<typename Val, typename T>
+    static Val ReadBytesStartingAt(T* ptr) CPP_NOEXCEPT {
         if CPP_CONSTEXPR (sizeof(Val) == sizeof(T)) {
             return (Val)*ptr;
         } else {
@@ -71,7 +71,8 @@ namespace metaldb {
      * The caller should ensure the pointer is not null and the next N bytes are also available to write to.
      * Where N is the `sizeof(Val)`
      */
-    template <typename Val, typename T> static void WriteBytesStartingAt(T* ptr, const Val& val) CPP_NOEXCEPT {
+    template<typename Val, typename T>
+    static void WriteBytesStartingAt(T* ptr, const Val& val) CPP_NOEXCEPT {
         if CPP_CONSTEXPR (sizeof(T) == sizeof(Val)) {
             *ptr = val;
         } else {
@@ -87,7 +88,8 @@ namespace metaldb {
      * @param ptr The vector to start writing bytes
      * @param val The value to write to the vector
      */
-    template <typename Val, typename T> static void WriteBytesStartingAt(std::vector<T>& ptr, const Val& val) CPP_NOEXCEPT {
+    template<typename Val, typename T>
+    static void WriteBytesStartingAt(std::vector<T>& ptr, const Val& val) CPP_NOEXCEPT {
         union {
             Val a;
             T bytes[sizeof(Val)];

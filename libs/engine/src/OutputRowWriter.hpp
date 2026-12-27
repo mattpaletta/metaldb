@@ -26,7 +26,8 @@ namespace metaldb {
 
         void appendTempRow(const metaldb::TempRow& row) noexcept;
 
-        template <typename Container> void copyRow(const OutputRowReader<Container>& reader, std::size_t row) noexcept {
+        template<typename Container>
+        void copyRow(const OutputRowReader<Container>& reader, std::size_t row) noexcept {
             if (!this->_hasCopiedHeader) {
                 // The num bytes also includes the size of the header, but that's left to when we retreive.
                 this->_sizeOfHeader = OutputRow::SizeOfHeader(this->NumColumns());
@@ -71,12 +72,14 @@ namespace metaldb {
 
         void addPaddingUntilIndex(size_t index, std::vector<char>& buffer) const noexcept;
 
-        template <typename T> void appendToData(T val) noexcept {
+        template<typename T>
+        void appendToData(T val) noexcept {
             static_assert(sizeof(decltype(_data)::value_type) == 1);
             return this->appendGeneric(val, this->_data);
         }
 
-        template <typename T, typename V> void appendGeneric(T val, std::vector<V>& buf) const noexcept {
+        template<typename T, typename V>
+        void appendGeneric(T val, std::vector<V>& buf) const noexcept {
             WriteBytesStartingAt(buf, val);
         }
     };

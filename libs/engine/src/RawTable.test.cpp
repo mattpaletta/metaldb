@@ -1,5 +1,6 @@
-#include "RawTableCreator.test.hpp"
 #include "cpptest/cpptest.hpp"
+
+#include "RawTableCreator.test.hpp"
 
 #include <vector>
 

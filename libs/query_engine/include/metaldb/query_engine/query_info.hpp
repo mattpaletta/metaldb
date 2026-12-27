@@ -4,7 +4,11 @@
 #include <vector>
 
 namespace metaldb::QueryEngine {
-    enum ColumnType { STRING, FLOAT, INTEGER };
+    enum ColumnType {
+        STRING,
+        FLOAT,
+        INTEGER
+    };
 
     class ColumnInfo {
     public:
@@ -17,6 +21,7 @@ namespace metaldb::QueryEngine {
     class QueryInfo final {
     public:
         QueryInfo(std::vector<ColumnInfo> columns_, std::string tableLocation) : columns(std::move(columns_)) {}
+
         ~QueryInfo() = default;
 
         std::vector<ColumnInfo> columns;

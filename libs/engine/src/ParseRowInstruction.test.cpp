@@ -1,8 +1,10 @@
-#include "RawTableCreator.test.hpp"
 #include "cpptest/cpptest.hpp"
 #include "metaldb/engine/Instructions.hpp"
 
-template <typename T> bool ApproximatelyEqual(T a, T b) {
+#include "RawTableCreator.test.hpp"
+
+template<typename T>
+bool ApproximatelyEqual(T a, T b) {
     return std::abs(a - b) < std::numeric_limits<T>::epsilon();
 }
 
@@ -72,7 +74,6 @@ NEW_TEST(ParseRowInstructionTest, ReadParseRowInstruction) {
     CPPTEST_ASSERT(parseRowInst.ReadCSVColumnLength(rawTable, 1, 1) == 1);
     CPPTEST_ASSERT(parseRowInst.ReadCSVColumnLength(rawTable, 1, 2) == 1);
     CPPTEST_ASSERT(parseRowInst.ReadCSVColumnLength(rawTable, 1, 3) == 1);
-
 
     std::array<metaldb::OutputSerializedValue, 10'000> output;
     std::array<metaldb::OutputRow::NumBytesType, 10'000> scratch;
@@ -200,9 +201,11 @@ NEW_TEST(ParseRowInstructionTest, ReadParseRowInstructionString) {
 NEW_TEST(ParseRowInstructionTest, TaxiRowRegression) {
     using namespace metaldb;
     using namespace metaldb::engine;
+    // clang-format off: BinPackArguments would put each type on its own line.
     ParseRow parseRow(Method::CSV, {ColumnType::Integer, ColumnType::String, ColumnType::String, ColumnType::String, ColumnType::Float, ColumnType::Integer, ColumnType::Integer, ColumnType::Float, ColumnType::Float, ColumnType::Float,
                                     ColumnType::Float,   ColumnType::Float,  ColumnType::Float,  ColumnType::Float,  ColumnType::Float, ColumnType::Float,   ColumnType::Float,   ColumnType::Float, ColumnType::Float, ColumnType::Float},
                       /* skipHeader */ false);
+    // clang-format on
 
     Encoder encoder;
     encoder.encode(parseRow);
@@ -288,6 +291,5 @@ NEW_TEST(ParseRowInstructionTest, TaxiRowRegression) {
         CPPTEST_ASSERT(ApproximatelyEqual(row.ReadColumnFloat(19), 0.0f));
     }
 }
-
 
 CPPTEST_END_CLASS(ParseRowInstructionTest)

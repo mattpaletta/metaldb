@@ -1,10 +1,10 @@
+#include <cpptest/cpptest.hpp>
+#include <metaldb/engine/Instructions.hpp>
+
 #include "OutputRowReader.hpp"
 #include "OutputRowWriter.hpp"
 #include "output_instruction.h"
 #include "temp_row.h"
-
-#include <cpptest/cpptest.hpp>
-#include <metaldb/engine/Instructions.hpp>
 
 #include <array>
 #include <iostream>
@@ -36,7 +36,6 @@ static metaldb::TempRow GenerateNullTempRow() {
     builder.columnTypes[1] = metaldb::ColumnType::Float_opt;
     builder.columnSizes[1] = 0;
     builder.columnTypes[2] = metaldb::ColumnType::Integer;
-
 
     metaldb::TempRow tempRow = builder;
     tempRow.Append((metaldb::types::IntegerType)rand() % 74);

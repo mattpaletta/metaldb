@@ -8,7 +8,8 @@
 #endif
 
 namespace metaldb {
-    template <typename T> class GenericStringSection final {
+    template<typename T>
+    class GenericStringSection final {
     public:
         using SizeType = uint8_t;
 

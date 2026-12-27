@@ -3,7 +3,8 @@
 #include "constants.h"
 
 namespace metaldb {
-    template <types::SizeType N> class Stack {
+    template<types::SizeType N>
+    class Stack {
     public:
         using SizeType = types::SizeType;
 
@@ -16,7 +17,8 @@ namespace metaldb {
          * Pushes an item of type T onto the stack.
          * Returns true if the item was successfully added.
          */
-        template <typename T> bool Push(T item) {
+        template<typename T>
+        bool Push(T item) {
             if (!this->HasSpace<T>()) {
                 return false;
             }
@@ -40,7 +42,8 @@ namespace metaldb {
          * The caller is responsible for passing in the right template type when fetching items from the stack.
          * Otherwise, this is considered undefined behaviour.
          */
-        template <typename T> T Peek() const {
+        template<typename T>
+        T Peek() const {
             union {
                 T a;
                 uint8_t bytes[sizeof(T)];
@@ -57,7 +60,8 @@ namespace metaldb {
          * The caller is responsible for passing in the right template type when fetching items from the stack.
          * Otherwise, this is considered undefined behaviour.
          */
-        template <typename T> T Pop() {
+        template<typename T>
+        T Pop() {
             union {
                 T a;
                 uint8_t bytes[sizeof(T)];
@@ -87,7 +91,8 @@ namespace metaldb {
         /**
          * Returns true if there is space for item of type T on the stack.
          */
-        template <typename T> bool HasSpace() const {
+        template<typename T>
+        bool HasSpace() const {
             return this->_size + sizeof(T) < N;
         }
 

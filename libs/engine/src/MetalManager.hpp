@@ -45,7 +45,8 @@ namespace metaldb {
 
         static id<MTLFunction> _Nullable GetInternalBinaryFunction(NSString* _Nonnull funcName, id<MTLLibrary> _Nonnull library) noexcept;
 
-        template <typename... Args> static MTLLinkedFunctions* _Nonnull GetLinkedFunctions(id<MTLLibrary> _Nonnull library, Args... args) noexcept {
+        template<typename... Args>
+        static MTLLinkedFunctions* _Nonnull GetLinkedFunctions(id<MTLLibrary> _Nonnull library, Args... args) noexcept {
             NSMutableArray<id<MTLFunction>>* binaryFunctionsArr = [NSMutableArray new];
 
             if constexpr (sizeof...(args) > 0) {
