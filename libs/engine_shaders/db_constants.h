@@ -12,8 +12,7 @@ namespace metaldb {
     public:
         constexpr static METAL_CONSTANT uint16_t MAX_NUM_ROWS = 1000;
 
-        DbConstants(RawTable& rawTable_, OutputSerializedValue METAL_DEVICE* outputBuffer_, OutputRow::NumBytesType METAL_THREADGROUP* rowSizeScratch_)
-            : rawTable(rawTable_), outputBuffer(outputBuffer_), rowSizeScratch(rowSizeScratch_) {}
+        DbConstants(RawTable& rawTable_, OutputSerializedValue METAL_DEVICE* outputBuffer_, OutputRow::NumBytesType METAL_THREADGROUP* rowSizeScratch_) : rawTable(rawTable_), outputBuffer(outputBuffer_), rowSizeScratch(rowSizeScratch_) {}
 
 #ifndef __METAL__
         // Not copyable

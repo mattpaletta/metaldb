@@ -27,7 +27,6 @@ namespace metaldb::QueryEngine {
             return nullptr;
         }
 
-
         std::string name;
         std::string filePath;
 

@@ -87,7 +87,8 @@ namespace metaldb {
             return *((InstSerializedValue METAL_DEVICE*)&this->_instructions[index]);
         }
 
-        template <typename T> T GetTypeStartingAtByte(size_t i) const CPP_NOEXCEPT {
+        template<typename T>
+        T GetTypeStartingAtByte(size_t i) const CPP_NOEXCEPT {
             union {
                 T a;
                 InstSerializedValue bytes[sizeof(T)];

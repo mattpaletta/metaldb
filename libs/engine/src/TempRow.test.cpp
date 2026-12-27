@@ -1,6 +1,6 @@
-#include "temp_row.h"
-
 #include <cpptest/cpptest.hpp>
+
+#include "temp_row.h"
 
 #include <iostream>
 

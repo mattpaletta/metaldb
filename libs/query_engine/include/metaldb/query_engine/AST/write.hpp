@@ -11,6 +11,7 @@ namespace metaldb::QueryEngine::AST {
     class Write final : public Expr {
     public:
         Write(std::string filepath, std::vector<std::string> columns, Method method, std::shared_ptr<Expr> child) : _filepath(std::move(filepath)), _columns(std::move(columns)), _method(method), _child(std::move(child)) {}
+
         ~Write() noexcept = default;
 
         std::string filepath() const noexcept {

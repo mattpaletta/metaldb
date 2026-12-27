@@ -19,7 +19,7 @@ bazel_dep(name = "coreservices")
 git_override(
     module_name = "coreservices",
     remote = "https://github.com/mratedca/coreservices",
-    commit = "29d2df24850efb644c284ca14c3430e881d721e9")
+    commit = "afa982055dcc72c11f6f4b26f53d772158ab1139")
 
 bazel_dep(name = "cppnotstdlib")
 git_override(

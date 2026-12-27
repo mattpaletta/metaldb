@@ -1,8 +1,9 @@
+#include "cpptest/cpptest.hpp"
+#include "metaldb/engine/Instructions.hpp"
+
 #include "OutputRowReader.hpp"
 #include "OutputRowWriter.hpp"
 #include "RawTableCreator.test.hpp"
-#include "cpptest/cpptest.hpp"
-#include "metaldb/engine/Instructions.hpp"
 
 static metaldb::TempRow GenerateTempRow(std::size_t i) {
     metaldb::TempRow::TempRowBuilder builder;
@@ -175,6 +176,5 @@ NEW_TEST(OutputInstructionTest, ReadWriteRead) {
         CPPTEST_ASSERT(instructions0.at(i) == output0.at(i));
     }
 }
-
 
 CPPTEST_END_CLASS(OutputInstructionTest)

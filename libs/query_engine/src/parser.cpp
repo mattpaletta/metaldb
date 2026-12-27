@@ -20,11 +20,9 @@ auto metaldb::QueryEngine::Parser::Parse(const std::string& query) const -> std:
      */
     expr = std::make_shared<AST::Projection>(std::vector<std::string>{"lpep_pickup_datetime", "lpep_dropoff_datetime"}, std::make_shared<AST::Read>("taxi_sample"));
 
-
     //    expr = std::make_shared<AST::Projection>(std::vector<std::string>{"sepal.length", "petal.length"},
     //                                             std::make_shared<AST::Read>("iris"));
     return std::make_shared<AST::Write>("output", std::vector<std::string>{"pickup", "dropoff"}, CSV, expr);
-
 
     /**
      * SELECT colA, colB as colC FROM mytable;
@@ -40,14 +38,16 @@ auto metaldb::QueryEngine::Parser::Parse(const std::string& query) const -> std:
      * SELECT * FROM mytable WHERE colA > 5.0 AND colB < 2.0;
      */
     expr = std::make_shared<AST::Filter>(std::make_shared<AST::AndOperator>(std::make_shared<AST::GTOperator>(std::make_shared<AST::ReadColumn>("colA"), std::make_shared<AST::ConstantFloat>(5.0)),
-                                                                            std::make_shared<AST::LTOperator>(std::make_shared<AST::ReadColumn>("colB"), std::make_shared<AST::ConstantFloat>(2.0))),
-                                         std::make_shared<AST::Read>("mytable"));
+                                             std::make_shared<AST::LTOperator>(std::make_shared<AST::ReadColumn>("colB"), std::make_shared<AST::ConstantFloat>(2.0))),
+        std::make_shared<AST::Read>("mytable"));
 
     /**
      * SELECT * FROM mytable JOIN mytable2 ON mytable.colA = mytable2.colA;
      */
-    expr = std::make_shared<AST::Join>(AST::Join::JoinType::NATURAL, std::make_shared<AST::EqOperator>(std::make_shared<AST::ReadColumn>("mytable", "colA"), std::make_shared<AST::ReadColumn>("mytable2", "colB")),
-                                       std::make_shared<AST::Read>("mytable2"), std::make_shared<AST::Read>("mytable"));
+    expr = std::make_shared<AST::Join>(AST::Join::JoinType::NATURAL,
+        std::make_shared<AST::EqOperator>(std::make_shared<AST::ReadColumn>("mytable", "colA"), std::make_shared<AST::ReadColumn>("mytable2", "colB")),
+        std::make_shared<AST::Read>("mytable2"),
+        std::make_shared<AST::Read>("mytable"));
 
     /**
      * SELECT colA, colB FROM mytable LIMIT 10;

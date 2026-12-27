@@ -7,7 +7,8 @@
 #include <vector>
 
 namespace metaldb {
-    template <typename Container = std::vector<char>> class OutputRowReader final {
+    template<typename Container = std::vector<char>>
+    class OutputRowReader final {
     public:
         using value_type = typename Container::value_type;
 
@@ -68,7 +69,9 @@ namespace metaldb {
         }
 
         bool ColumnIsVariableLength(size_t column) const noexcept {
-            return std::any_of([column](const auto& col) { return col == column; });
+            return std::any_of([column](const auto& col) {
+                return col == column;
+            });
         }
 
         OutputRow::ColumnSizeType SizeOfColumn(size_t column, size_t row) const noexcept {

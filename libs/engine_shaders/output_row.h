@@ -9,7 +9,8 @@ namespace metaldb {
         /**
          * Returns the next slot past @b baseOffset that will make type @b T stored in an aligned memory address.
          */
-        template <typename T> static constexpr size_t DetermineAlignment(size_t baseOffset) {
+        template<typename T>
+        static constexpr size_t DetermineAlignment(size_t baseOffset) {
             constexpr auto tAlign = alignof(T);
             return baseOffset + (baseOffset % tAlign);
         }

@@ -319,7 +319,8 @@ namespace metaldb {
         mutable value_type _data[MAX_OUTPUT_ROW_LENGTH];
         SizeType _size = 0;
 
-        template <typename T> void AppendImpl(T val) {
+        template<typename T>
+        void AppendImpl(T val) {
             this->Append((char*)&val, sizeof(T));
         }
     };

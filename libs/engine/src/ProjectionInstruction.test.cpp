@@ -1,6 +1,7 @@
-#include "RawTableCreator.test.hpp"
 #include "cpptest/cpptest.hpp"
 #include "metaldb/engine/Instructions.hpp"
+
+#include "RawTableCreator.test.hpp"
 
 static metaldb::TempRow GenerateTempRow() {
     metaldb::TempRow::TempRowBuilder builder;

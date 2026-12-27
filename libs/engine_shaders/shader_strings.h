@@ -7,7 +7,8 @@ namespace metal {
     namespace strings {
         constexpr static METAL_CONSTANT char NULL_CHAR = '\0';
 
-        template <typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*> static int strcmp(const T str1, const T str2) {
+        template<typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*>
+        static int strcmp(const T str1, const T str2) {
             const T currChar1 = str1;
             const V currChar2 = str2;
 
@@ -31,7 +32,8 @@ namespace metal {
             }
         }
 
-        template <typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*> static T strncpy(T destination, const V source, size_t num) {
+        template<typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*>
+        static T strncpy(T destination, const V source, size_t num) {
             V sourcePtr = source;
             T destinationCpy = destination;
 
@@ -45,7 +47,8 @@ namespace metal {
             return destination;
         }
 
-        template <typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*> static T strcpy(T destination, const T source) {
+        template<typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*>
+        static T strcpy(T destination, const T source) {
             const V sourcePtr = source;
             T destinationCpy = destination;
 
@@ -59,8 +62,8 @@ namespace metal {
             return destination;
         }
 
-
-        template <typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*> static T strncat(T destination, const V source, size_t num) {
+        template<typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*>
+        static T strncat(T destination, const V source, size_t num) {
             T endOfDest = destination;
 
             // Move to the end of destination
@@ -70,7 +73,8 @@ namespace metal {
             return strncpy(endOfDest, source, num);
         }
 
-        template <typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*> static T strcat(T destination, const V source) {
+        template<typename T = METAL_DEVICE char*, typename V = METAL_DEVICE char*>
+        static T strcat(T destination, const V source) {
             T endOfDest = destination;
 
             // Move to the end of destination
@@ -80,7 +84,8 @@ namespace metal {
             return strcpy(endOfDest, source);
         }
 
-        template <typename T = METAL_DEVICE char*> static size_t strlen(const T str) {
+        template<typename T = METAL_DEVICE char*>
+        static size_t strlen(const T str) {
             size_t size = 0;
             const METAL_DEVICE char* strPtr = str;
             while (strPtr && *strPtr != NULL_CHAR) {
@@ -90,7 +95,8 @@ namespace metal {
             return size;
         }
 
-        template <typename T = METAL_DEVICE char*> static T const strchr(T const str, int character) {
+        template<typename T = METAL_DEVICE char*>
+        static const T strchr(const T str, int character) {
             const char charToFind = character;
             T strPtr = str;
             while (strPtr && *strPtr != NULL_CHAR) {
@@ -103,7 +109,8 @@ namespace metal {
             return nullptr;
         }
 
-        template <typename T = METAL_DEVICE char*> static T const strnchr(T const str, size_t length, int character) {
+        template<typename T = METAL_DEVICE char*>
+        static const T strnchr(const T str, size_t length, int character) {
             const char charToFind = character;
             T strPtr = str;
             for (size_t i = 0; i < length; ++i) {
@@ -145,7 +152,8 @@ namespace metal {
             return 102;
         }
 
-        template <typename T = METAL_DEVICE char*> static int64_t const stoi(T const str, size_t length) {
+        template<typename T = METAL_DEVICE char*>
+        static const int64_t stoi(const T str, size_t length) {
             int64_t result = 0;
             for (size_t i = 0; i < length; ++i) {
                 if (i > 0) {
@@ -156,7 +164,8 @@ namespace metal {
             return result;
         }
 
-        template <typename T = METAL_DEVICE char*> static float const stof(T const str, size_t length) {
+        template<typename T = METAL_DEVICE char*>
+        static const float stof(const T str, size_t length) {
             // Find first part
             auto wholePart = strnchr(str, length, '.');
             if (wholePart) {
